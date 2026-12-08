@@ -1,4 +1,5 @@
 import unreal
+import json
 
 asset_name = "Fireball"
 exr_path = r"C:\Users\flams\Documents\Unreal Projects\FireSim\Content\Movies\FireSequence2\volume_texture1.00001.exr"
@@ -52,6 +53,9 @@ unreal.EditorAssetLibrary.save_loaded_asset(mat_instance, True)
 #media_textureAsset = asset_tools.create_asset(media_texture_name, folder_path, unreal.MediaTexture, unreal.MediaTextureFactoryNew())
 
 """
+
+with open (path, "r) as file:
+  data = json.load(file) 
 
   set_material_instance_texture_parameter_value(...) from builtins.type
  |      X.set_material_instance_texture_parameter_value(instance, parameter_name, value, association=MaterialParameterAssociation.GLOBAL_PARAMETER) -> bool
