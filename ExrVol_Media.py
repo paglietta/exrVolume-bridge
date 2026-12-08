@@ -1,13 +1,19 @@
 import unreal
 import json
 
-asset_name = "Fireball"
-exr_path = r"C:\Users\flams\Documents\Unreal Projects\FireSim\Content\Movies\FireSequence2\volume_texture1.00001.exr"
+json_path = r"metadata.json"
+
+with open(json_path, "r") as file:
+    data = json.load(file)
+
+asset_name = data["asset_name"]
+exr_path = data["output_path"]
 folder_path = "/Game/PythonScript"
 
 img_source_name = f"imgSource_{asset_name}"
 media_player_name = f"mediaPlayer_{asset_name}"
 media_texture_name = f"mediaTexture_{asset_name}"
+mat_instance_name = f"MI_{asset_name}"
 
 asset_tools = unreal.AssetToolsHelpers.get_asset_tools() #we need the manager in order to create the asset we need
 
@@ -27,17 +33,20 @@ media_playerAsset.set_looping(True)
 media_playerAsset.open_source(imgAsset)
 media_textureAsset.set_media_player(media_playerAsset)
 
-unreal.EditorAssetLibrary.save_loaded_asset(imgAsset, True) #difference between save_loaded_asset and save_asset: first one allows you to save by name, the other by path
+unreal.EditorAssetLibrary.save_loaded_asset(imgAsset, True) #difference between save_loaded_asset and save_asset: first one allows you to save by the object in ram, the other by path
 unreal.EditorAssetLibrary.save_loaded_asset(media_playerAsset, True)
 unreal.EditorAssetLibrary.save_loaded_asset(media_textureAsset, True)
 
 master_mat = unreal.EditorAssetLibrary.load_asset("/Game/PythonScript/M_TestPython") #loading the master material on a variable
+print(unreal.MaterialEditingLibrary.get_scalar_parameter_names(master_mat))
 #creaate mat instance
-mat_instance = get_or_create_asset("MI_Volume", folder_path, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+mat_instance = get_or_create_asset(mat_instance_name, folder_path, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
 #link master to instance
 unreal.MaterialEditingLibrary.set_material_instance_parent(mat_instance, master_mat)
 #add the media tex to the instance mat
 unreal.MaterialEditingLibrary.set_material_instance_texture_parameter_value(mat_instance, "RT", media_textureAsset)
+#setting XYFrame that are corresponding to the tiles in houdini, so that the shape of the grid is correct
+unreal.MaterialEditingLibrary.set_material_instance_vector_parameter_value(mat_instance, "XYFrames", unreal.LinearColor(data["xy_frames"], data["xy_frames"], 0.0, 0.0))
 #save instance
 unreal.EditorAssetLibrary.save_loaded_asset(mat_instance, True)
 
@@ -53,6 +62,19 @@ unreal.EditorAssetLibrary.save_loaded_asset(mat_instance, True)
 #media_textureAsset = asset_tools.create_asset(media_texture_name, folder_path, unreal.MediaTexture, unreal.MediaTextureFactoryNew())
 
 """
+
+ |  set_material_instance_vector_parameter_value(...) from builtins.type
+ |      X.set_material_instance_vector_parameter_value(instance, parameter_name, value, association=MaterialParameterAssociation.GLOBAL_PARAMETER) -> bool
+ |      Set the vector parameter value for a Material Instance
+ |      
+ |      Args:
+ |          instance (MaterialInstanceConstant): 
+ |          parameter_name (Name): 
+ |          value (LinearColor): 
+ |          association (MaterialParameterAssociation): 
+ |      
+ |      Returns:
+ |          bool:
 
 with open (path, "r) as file:
   data = json.load(file) 
