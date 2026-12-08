@@ -26,27 +26,57 @@ media_playerAsset.set_looping(True)
 media_playerAsset.open_source(imgAsset)
 media_textureAsset.set_media_player(media_playerAsset)
 
-unreal.EditorAssetLibrary.save_loaded_asset(imgAsset, True)
+unreal.EditorAssetLibrary.save_loaded_asset(imgAsset, True) #difference between save_loaded_asset and save_asset: first one allows you to save by name, the other by path
 unreal.EditorAssetLibrary.save_loaded_asset(media_playerAsset, True)
 unreal.EditorAssetLibrary.save_loaded_asset(media_textureAsset, True)
+
+master_mat = unreal.EditorAssetLibrary.load_asset("/Game/PythonScript/M_TestPython") #loading the master material on a variable
+#creaate mat instance
+mat_instance = get_or_create_asset("MI_Volume", folder_path, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+#link master to instance
+unreal.MaterialEditingLibrary.set_material_instance_parent(mat_instance, master_mat)
+#add the media tex to the instance mat
+unreal.MaterialEditingLibrary.set_material_instance_texture_parameter_value(mat_instance, "RT", media_textureAsset)
+#save instance
+unreal.EditorAssetLibrary.save_loaded_asset(mat_instance, True)
 
 #imgAsset = asset_tools.create_asset(img_source_name, folder_path, unreal.ImgMediaSource, unreal.ImgMediaSourceFactoryNew()) 
 #basically it cretes the asset, it needs a name, where to store it, his class and the factory
 #keep in mind that the factory needs brackets cause its an instance, while the class doesnt.
-
 
 #this is the method that takes the path that we need in Img Media Source. basically the path that points at the exr folder.
 
 #media_playerAsset = asset_tools.create_asset(media_player_name, folder_path, unreal.MediaPlayer, unreal.MediaPlayerFactoryNew())
 #playerAsset.loop(true)
 
-
 #media_textureAsset = asset_tools.create_asset(media_texture_name, folder_path, unreal.MediaTexture, unreal.MediaTextureFactoryNew())
 
-
-
-
 """
+
+  set_material_instance_texture_parameter_value(...) from builtins.type
+ |      X.set_material_instance_texture_parameter_value(instance, parameter_name, value, association=MaterialParameterAssociation.GLOBAL_PARAMETER) -> bool
+ |      Set the texture parameter value for a Material Instance
+ |      
+ |      Args:
+ |          instance (MaterialInstanceConstant): 
+ |          parameter_name (Name): 
+ |          value (Texture): 
+ |          association (MaterialParameterAssociation): 
+ |      
+ |      Returns:
+ |          bool:
+
+  
+ |  set_material_instance_parent(...) from builtins.type
+ |      X.set_material_instance_parent(instance, new_parent) -> None
+ |      Set the parent Material or Material Instance to use for this Material Instance
+ |      
+ |      Args:
+ |          instance (MaterialInstanceConstant): 
+ |          new_parent (MaterialInterface):
+ |  
+
+
  |  loop
  |      (bool):  [Read-Only] Whether the player should loop when media playback reaches the end.
  |      
