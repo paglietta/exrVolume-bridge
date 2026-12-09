@@ -54,16 +54,6 @@ def import_volume(json_path):
   #save instance
   unreal.EditorAssetLibrary.save_loaded_asset(mat_instance, True)
 
-#imgAsset = asset_tools.create_asset(img_source_name, folder_path, unreal.ImgMediaSource, unreal.ImgMediaSourceFactoryNew()) 
-#basically it cretes the asset, it needs a name, where to store it, his class and the factory
-#keep in mind that the factory needs brackets cause its an instance, while the class doesnt.
-
-#this is the method that takes the path that we need in Img Media Source. basically the path that points at the exr folder.
-
-#media_playerAsset = asset_tools.create_asset(media_player_name, folder_path, unreal.MediaPlayer, unreal.MediaPlayerFactoryNew())
-#playerAsset.loop(true)
-
-#media_textureAsset = asset_tools.create_asset(media_texture_name, folder_path, unreal.MediaTexture, unreal.MediaTextureFactoryNew())
 
 """
 
